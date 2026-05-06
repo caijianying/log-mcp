@@ -1,0 +1,41 @@
+{
+  "servers": [
+    {
+      "name": "local-server",
+      "host": "192.168.5.169",
+      "port": 22,
+      "username": "root",
+      "privateKeyPath": "${ssh.cert.path}",
+      "logRootPath": "/home/docker/logs/fantomfite-admin/",
+      "description": "169测试服务器",
+      "default": true
+    },
+    {
+      "name": "test-server",
+      "host": "192.168.5.9",
+      "port": 22,
+      "username": "root",
+      "privateKeyPath": "${ssh.cert.path}",
+      "logRootPath": "/home/web/docker/logs/fantomfite-admin/",
+      "description": "5.9测试服务器",
+      "default": true
+    }
+  ],
+  "logLevels": ["info", "warn", "error", "debug"],
+  "logFilePattern": "{level}/log-{level}-{date}.{seq}.log",
+  "sshPool": {
+    "maxConnectionsPerServer": 3,
+    "connectionTimeout": 30000,
+    "idleTimeout": 300000,
+    "maxRetries": 2
+  },
+  "queryDefaults": {
+    "maxResults": 100,
+    "maxResultsLimit": 1000,
+    "maxReadLines": 500,
+    "maxReadLinesLimit": 5000,
+    "contextLines": 3,
+    "searchTimeout": 30000,
+    "defaultTailLines": 50
+  }
+}
