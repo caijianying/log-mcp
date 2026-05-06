@@ -67,13 +67,43 @@ mvn clean package
 }
 ```
 
-### 3. 准备 SSH 私钥
+### 3. 配置 SSH 认证
 
-确保 SSH 私钥文件权限正确：
+Log-MCP 目前支持 **SSH 私钥文件认证**方式连接远程服务器。
+
+#### SSH 私钥认证
+
+1. 生成 SSH 密钥对（如果还没有）：
 
 ```bash
-chmod 600 ~/id_rsa
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ```
+
+2. 将公钥添加到远程服务器：
+
+```bash
+ssh-copy-id -i ~/.ssh/id_rsa.pub root@192.168.5.169
+```
+
+或手动将公钥内容追加到远程服务器的 `~/.ssh/authorized_keys` 文件中。
+
+3. 确保私钥文件权限正确：
+
+```bash
+chmod 600 ~/.ssh/id_rsa
+```
+
+4. 验证 SSH 连接：
+
+```bash
+ssh -i ~/.ssh/id_rsa root@192.168.5.169
+```
+
+**注意事项：**
+- 私钥文件路径在配置文件中通过 `privateKeyPath` 字段指定
+- 支持使用环境变量，如 `${ssh.cert.path}`
+- 确保私钥文件格式正确（支持 OpenSSH 和 PEM 格式）
+- 目前不支持密码认证方式，仅支持私钥文件认证
 
 ### 4. 添加 MCP 服务
 
@@ -294,7 +324,7 @@ Log-MCP 提供以下工具供 AI 助手调用：
 * **参数验证** - 所有输入参数都经过严格验证
 * **路径验证** - 防止路径遍历攻击
 * **Shell 转义** - 所有 Shell 命令参数都经过转义处理
-* **SSH 密钥认证** - 使用 SSH 密钥而非密码认证
+* **SSH 私钥认证** - 仅支持 SSH 私钥文件认证，不支持密码认证，提供更高的安全性
 * **连接池管理** - 自动管理连接生命周期，防止资源泄漏
 
 ## 故障排查
@@ -376,5 +406,4 @@ log-mcp/
 ## 联系方式
 
 - 作者：小白菜
-- 博客：[https://caijianying.github.io](https://caijianying.github.io)
 - GitHub：[https://github.com/caijianying](https://github.com/caijianying)
