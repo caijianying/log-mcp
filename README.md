@@ -1,6 +1,5 @@
 # Log-MCP
-
-[![GitHub stars](https://img.shields.io/github/stars/caijianying/log-mcp.svg?style=badge&label=Stars&logo=github)](https://github.com/caijianying/log-mcp)
+[![GitHub Stars](https://img.shields.io/github/stars/caijianying/log-mcp.svg?style=badge&label=Stars&logo=github)](https://github.com/caijianying/log-mcp)
 [![GitHub forks](https://img.shields.io/github/forks/caijianying/log-mcp.svg?style=badge&label=Fork&logo=github)](https://github.com/caijianying/log-mcp)
 [![AUR](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg)](https://github.com/caijianying/log-mcp/blob/main/LICENSE)
 [![](https://img.shields.io/badge/Author-小白菜-orange.svg)](https://caijianying.github.io)
